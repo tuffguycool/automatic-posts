@@ -1,0 +1,17 @@
+# This is a basic workflow to help you get started with Actions
+name: Automatic Posts
+
+on:
+  schedule:
+    - cron: '0 14 * * 2,3' # Tuesday & Wednesday at 2:00 PM UTC
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: echo "GitHub Actions is working!"
